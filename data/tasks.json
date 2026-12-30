@@ -2,7 +2,13 @@
     {
         "id": 1,
         "name": "Learn Python",
-        "status": "pending...",
-        "priority": "High"
+        "status": "Completed",
+        "priority": "high"
+    },
+    {
+        "id": 2,
+        "name": "Learn AWS",
+        "status": "Completed",
+        "priority": "min"
     }
 ]

@@ -94,13 +94,14 @@ def main():
                     task_manager.view_tasks()
                 
                 elif choice == "3":
-                    pass
+                    task_manager.complete_task()
+                    task_manager.view_tasks()
                 
                 elif choice == "4":
-                    pass
+                    task_manager.update_task()
                 
                 elif choice == "5":
-                    pass
+                    task_manager.delete_task()
 
                 elif choice == "6":
                     break

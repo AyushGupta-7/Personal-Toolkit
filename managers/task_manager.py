@@ -43,15 +43,61 @@ class TaskManager:
 
 
     def complete_task(self):
-        pass
+        task_id = int(input("Enter task id: "))
+        
+        for task in self.tasks:
+            if task.id == task_id:
+                new_status = "Completed"
+
+                if new_status:
+                    task.status = new_status
+
+                self.save_tasks()
+                print("Status updated to complete")
+                return
 
 
     def update_task(self):
-        pass
+        task_id = int(input("Enter task id: "))
+
+        for task in self.tasks:
+            if task.id == task_id:
+                print("\nLeave blank and press Enter to keep the current value.")
+
+                new_id = input(f"Enter task ID [{task.id}]: ")
+                new_name = input(f"Enter task name [{task.name}]: ")
+                new_status = input(f"Enter status [{task.status}]: ")
+                new_priority = input(f"Enter priority (High/min/low) [{task.priority}]: ")
+
+
+                if new_id:
+                    task.id = new_id
+                if new_name:
+                    task.name = new_name
+                if new_status:
+                    task.status = new_status
+                if new_priority:
+                    task.priority = new_priority
+
+                self.save_tasks()
+                print("\nTask updated successfully!")
+                return
+
+        print("Task not found")
 
 
     def delete_task(self):
-        pass
+        task_id = int(input("Enter task id: "))
+
+        for task in self.tasks:
+            if task.id == task_id:
+                self.tasks.remove(task)
+                self.save_tasks()
+                print("Task deleted successfully!")
+                return
+
+        print("Task not found")
+
 
 
     def create_tasks(self):
