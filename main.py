@@ -91,7 +91,7 @@ def main():
                     task_data(task_manager)
                 
                 elif choice == "2":
-                    pass
+                    task_manager.view_tasks()
                 
                 elif choice == "3":
                     pass

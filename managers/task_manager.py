@@ -30,7 +30,16 @@ class TaskManager:
 
 
     def view_tasks(self):
-        pass
+        if not self.tasks:
+            print("\nNo Task Found")
+            return
+
+        print(f"\n----- All Tasks ({len(self.tasks)}) -----")
+        for index, task in enumerate(self.tasks, start=1):
+            print(f"\n[{index}] ID: {task.id}")
+            print(f"    Name: {task.name}")
+            print(f"    Status: {task.status}")
+            print(f"    Priority: {task.priority}")
 
 
     def complete_task(self):
