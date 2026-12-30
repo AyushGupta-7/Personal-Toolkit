@@ -29,7 +29,17 @@ class UserManager:
 
 
     def view_profiles(self):
-        pass
+        if not self.users:
+            print("\nNo profiles found")
+            return
+
+        print(f"\n----- All Profiles ({len(self.users)}) -----")
+        for index, user in enumerate(self.users, start=1):
+            print(f"\n[{index}] {user.name}")
+            print(f"    Username : @{user.username}")
+            print(f"    Email : {user.email}")
+            print(f"    Skills: {user.skills}")
+            print(f"    City  : {user.city}")
     
     def create_profile(self):
         name = str(input("Enter your name: ")).strip()

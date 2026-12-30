@@ -1,16 +1,131 @@
 from managers.user_manager import UserManager
 
+def user_data(manager):
+        
+    user = manager.create_profile()
 
-manager = UserManager()
+    print("\n----- Profile created successfully! -----")
+    print("Name: ", user.name)
+    print("Username: ", user.username)
+    print("Email: ", user.email)
+    print("Skills: ", user.skills)
+    print("City: ", user.city)
 
-user = manager.create_profile()
+    print("Total users: ", len(manager.users))
 
 
-print("\n----- Profile created successfully! -----")
-print("Name: ", user.name)
-print("Username: ", user.username)
-print("Email: ", user.email)
-print("Skills: ", user.skills)
-print("City: ", user.city)
+def main():
 
-print("Total users: ", len(manager.users))
+    manager = UserManager()
+        
+    while True:
+        print("\n================================")
+        print("         PERSONAL TOOLKIT         ")
+        print("================================")
+        print("1. User Profile Management")
+        print("2. Task Manager")
+        print("3. Developer Utilities")
+        print("4. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            while True:
+                print("\n======= USER PROFILE =======")
+                print("1. Create Profile")
+                print("2. View Profile")
+                print("3. Update Profile")
+                print("4. Delete Profile")
+                print("5. Back to Main Menu")
+
+                choice = input("Enter your choice: ")
+
+                if choice == "1":
+                    user_data(manager)
+
+                elif choice == "2":
+                    manager.view_profiles()
+
+                elif choice == "3":
+                    pass
+
+                elif choice == "4":
+                    pass
+
+                elif choice == "5":
+                    break
+
+                else:
+                    print("Invalid choice. Try Again")
+
+
+        elif choice == "2":
+            while True:
+                print("\n======= TASK MANAGER =======")
+                print("1. Add Task")
+                print("2. View All Task")
+                print("3. Complete Task")
+                print("4. Update Task")
+                print("5. Delete Task")
+                print("6. Back to Main Menu")
+
+                choice = input("Enter your choice: ")
+                
+                if choice == "1":
+                    pass
+                
+                elif choice == "2":
+                    pass
+                
+                elif choice == "3":
+                    pass
+                
+                elif choice == "4":
+                    pass
+                
+                elif choice == "5":
+                    pass
+
+                elif choice == "6":
+                    break
+                
+                else:
+                    print("Invalid choice. Try Again")
+
+
+        elif choice == "3":
+
+            while True:
+                print("\n======= DEVELOPER UTILITIES =======")
+                print("1. GitHub Profile Viewer")
+                print("2. Weather Information")
+                print("3. Currency Converter")
+                print("4. Back to Main Menu")
+
+                choice = input("Enter your choice: ")
+
+                if choice == "1":
+                    pass
+
+                elif choice == "2":
+                    pass
+
+                elif choice == "3":
+                    pass
+
+                elif choice == "4":
+                    break
+
+                else:
+                    print("Invalid choice. Try Again")
+
+
+        elif choice == "4":
+            print("Exiting Task Manager")
+            break
+
+
+        else:
+            print("Invalid choice. Try Again")
+
+main()
