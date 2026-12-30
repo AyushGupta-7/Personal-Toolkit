@@ -1,0 +1,16 @@
+[
+    {
+        "name": "Ayush Gupta",
+        "username": "ayushgupta07",
+        "email": "ayush@gmail.com",
+        "skills": "Python MERN",
+        "city": "zrk"
+    },
+    {
+        "name": "Ansh",
+        "username": "anshsharma1",
+        "email": "ansh@gmail.com",
+        "skills": "JS, Java",
+        "city": "chd"
+    }
+]

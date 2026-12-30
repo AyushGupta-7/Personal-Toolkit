@@ -1,14 +1,41 @@
+import json
+import os
 from models.user import User
 
 class UserManager:
-    def __init__(self):
+    def __init__(self, file_path = "data/users.json"):
+        self.file_path = file_path
         self.users = []
+        self.load_users()
+
+
+    def load_users(self):
+        if os.path.exists(self.file_path):
+            with open(self.file_path, "r") as f:
+                try:
+                    data = json.load(f)
+                    self.users = [User(**item) for item in data]
+
+                except json.JSONDecodeError:
+                    self.users = []
+
+
+    def save_users(self):
+        os.makedirs(os.path.dirname(self.file_path), exist_ok=True)
+        data = [users.__dict__ for users in self.users]
+
+        with open(self.file_path, "w") as f:
+            json.dump(data, f, indent=4)
+
+
+    def view_profiles(self):
+        pass
     
     def create_profile(self):
         name = str(input("Enter your name: ")).strip()
         username = str(input("Enter your username: ")).strip()
         email = str(input("Enter your email: ")).strip()
-        skills = str(input("Enter your skills: ")).strip(",").strip()
+        skills = str(input("Enter your skills: ")).strip()
         city = str(input("Enter your city: ")).strip()
 
 
@@ -21,4 +48,6 @@ class UserManager:
         )
 
         self.users.append(user)
+        self.save_users()
         return user
+    

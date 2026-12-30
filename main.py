@@ -1,11 +1,9 @@
-from models.user import User
 from managers.user_manager import UserManager
 
 
 manager = UserManager()
 
 user = manager.create_profile()
-
 
 
 print("\n----- Profile created successfully! -----")
