@@ -1,4 +1,5 @@
 from managers.user_manager import UserManager
+from managers.task_manager import TaskManager
 
 def user_data(manager):
         
@@ -14,9 +15,23 @@ def user_data(manager):
 
     print("Total users: ", len(manager.users))
 
+def task_data(task_manager):
+
+    task = task_manager.create_tasks()
+
+    print("\n----- Task Manager -----")
+    print("ID: ", task.id)
+    print("Name: ", task.name)
+    print("Status: ", task.status)
+    print("Priority: ", task.priority)
+
+    print("Total tasks: ", len(task_manager.tasks))
+
+
 def main():
 
     manager = UserManager()
+    task_manager = TaskManager()
         
     while True:
         print("\n================================")
@@ -73,7 +88,7 @@ def main():
                 choice = input("Enter your choice: ")
                 
                 if choice == "1":
-                    pass
+                    task_data(task_manager)
                 
                 elif choice == "2":
                     pass
@@ -122,7 +137,7 @@ def main():
 
 
         elif choice == "4":
-            print("Exiting Task Manager")
+            print("Exiting Toolkit....")
             break
 
 
