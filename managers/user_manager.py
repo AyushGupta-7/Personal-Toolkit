@@ -40,6 +40,50 @@ class UserManager:
             print(f"    Email : {user.email}")
             print(f"    Skills: {user.skills}")
             print(f"    City  : {user.city}")
+
+    def update_profile(self):
+        username = input("Enter username to update: ").strip()
+
+        for user in self.users:
+            if user.username == username:
+                print("\nLeave blank and press Enter to keep the current value.")
+
+                new_name = input(f"Name [{user.name}]: ").strip()
+                new_username = input(f"Username [{user.username}]: ").strip()
+                new_email = input(f"Email [{user.email}]: ").strip()
+                new_skills = input(f"Skills [{user.skills}]: ").strip()
+                new_city = input(f"City [{user.city}]: ").strip()
+
+                if new_name:
+                    user.name = new_name
+                if new_username:
+                    user.username = new_username
+                if new_email:
+                    user.email = new_email
+                if new_skills:
+                    user.skills = new_skills
+                if new_city:
+                    user.city = new_city
+
+                self.save_users()
+                print("\nProfile updated successfully!")
+                return
+
+        print("User not found")
+
+    def delete_profile(self):
+        username = str(input('Enter username: ')).strip()
+
+        for user in self.users:
+            if user.username == username:
+                self.users.remove(user)
+                self.save_users()
+                print("User deleted successfully!")
+                return
+
+        print("User not found")
+
+
     
     def create_profile(self):
         name = str(input("Enter your name: ")).strip()

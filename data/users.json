@@ -1,16 +1,16 @@
 [
     {
-        "name": "Ayush Gupta",
-        "username": "ayushgupta0077",
+        "name": "Ayush",
+        "username": "ayushgupta7777",
         "email": "ayush@gmail.com",
-        "skills": "Python, MERN, Java",
+        "skills": "AWS",
         "city": "Zrk"
     },
     {
-        "name": "Ansh",
-        "username": "anshsharma007",
-        "email": "ansh@gmail.com",
-        "skills": "JAVA, REACT",
-        "city": "chd"
+        "name": "Ayush",
+        "username": "ayushgupta007",
+        "email": "ayush@gmail.com",
+        "skills": "AWS",
+        "city": "Zrk"
     }
 ]

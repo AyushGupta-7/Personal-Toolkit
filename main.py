@@ -11,8 +11,8 @@ def user_data(manager):
     print("Skills: ", user.skills)
     print("City: ", user.city)
 
-    print("Total users: ", len(manager.users))
 
+    print("Total users: ", len(manager.users))
 
 def main():
 
@@ -47,10 +47,11 @@ def main():
                     manager.view_profiles()
 
                 elif choice == "3":
-                    pass
+                    manager.update_profile()
+                    manager.view_profiles()
 
                 elif choice == "4":
-                    pass
+                    manager.delete_profile()
 
                 elif choice == "5":
                     break
