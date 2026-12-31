@@ -2,6 +2,7 @@ from managers.user_manager import UserManager
 from managers.task_manager import TaskManager
 from services.github_api import GitHub
 from services.currency_api import Currency
+from services.weather_api import Weather
 import requests
 
 def user_data(manager):
@@ -89,6 +90,33 @@ def currency_data(currency_service):
         print(f"Network error occurred: {e}")
 
 
+def weather_data(weather_service):
+    city = input("Enter city name: ").strip()
+
+    if not city:
+        print("City name cannot be empty.")
+        return
+
+    try:
+        city_data = weather_service.get_coordinates(city)
+
+        if not city_data.get("results"):
+            print(f"City '{city}' not found.")
+            return
+
+        first_match = city_data["results"][0]
+        latitude = first_match["latitude"]
+        longitude = first_match["longitude"]
+
+        weather_info = weather_service.get_weather(latitude, longitude)
+        weather_service.display_weather(city_data, weather_info)
+
+    except requests.exceptions.HTTPError as e:
+        print(f"HTTP error occurred: {e}")
+    except requests.exceptions.RequestException as e:
+        print(f"Network error occurred: {e}")
+
+
 
 def main():
 
@@ -96,6 +124,7 @@ def main():
     task_manager = TaskManager()
     github_service = GitHub()
     currency_service = Currency()
+    weather_service = Weather()
         
     while True:
         print("\n================================")
@@ -189,7 +218,7 @@ def main():
                     git_data(github_service)
 
                 elif choice == "2":
-                    pass
+                    weather_data(weather_service)
 
                 elif choice == "3":
                     currency_data(currency_service)
