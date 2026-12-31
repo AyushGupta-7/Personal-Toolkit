@@ -1,6 +1,7 @@
 from managers.user_manager import UserManager
 from managers.task_manager import TaskManager
 from services.github_api import GitHub
+from services.currency_api import Currency
 import requests
 
 def user_data(manager):
@@ -47,6 +48,46 @@ def git_data(github_service):
     except requests.exceptions.RequestException as e:
         print(f"Network error occurred: {e}")
 
+def currency_data(currency_service):
+    base_currency = input("Enter base currency (e.g., USD, INR, EUR): ").strip().upper()
+    target_currency = input("Enter target currency (e.g., EUR, INR, USD): ").strip().upper()
+
+    if not base_currency or not target_currency:
+        print("Currency codes cannot be empty.")
+        return
+
+    try:
+        amount = float(input("Enter amount to convert: ").strip())
+        if amount < 0:
+            print("Amount cannot be negative.")
+            return
+    except ValueError:
+        print("Invalid amount. Please enter a valid number.")
+        return
+
+    try:
+        data = currency_service.get_base_currency(base_currency)
+
+        if data.get("result") != "success":
+            print(f"Could not fetch rates for '{base_currency}'.")
+            return
+
+        rates = data.get("rates", {})
+        if target_currency not in rates:
+            print(f"Target currency '{target_currency}' not found.")
+            return
+
+        rate = rates[target_currency]
+        converted_amount = currency_service.convert_currency(amount, rate)
+        currency_service.display_result(
+            base_currency, target_currency, amount, rate, converted_amount
+        )
+
+    except requests.exceptions.HTTPError as e:
+        print(f"HTTP error occurred: {e}")
+    except requests.exceptions.RequestException as e:
+        print(f"Network error occurred: {e}")
+
 
 
 def main():
@@ -54,6 +95,7 @@ def main():
     manager = UserManager()
     task_manager = TaskManager()
     github_service = GitHub()
+    currency_service = Currency()
         
     while True:
         print("\n================================")
@@ -150,7 +192,7 @@ def main():
                     pass
 
                 elif choice == "3":
-                    pass
+                    currency_data(currency_service)
 
                 elif choice == "4":
                     break
