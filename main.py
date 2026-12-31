@@ -1,5 +1,7 @@
 from managers.user_manager import UserManager
 from managers.task_manager import TaskManager
+from services.github_api import GitHub
+import requests
 
 def user_data(manager):
         
@@ -27,11 +29,31 @@ def task_data(task_manager):
 
     print("Total tasks: ", len(task_manager.tasks))
 
+def git_data(github_service):
+    username = input("Enter Username: ").strip()
+
+    if not username:
+        print("Username cannot be empty.")
+        return
+
+    try:
+        data = github_service.git_view(username)
+        github_service.display_user(data)
+    except requests.exceptions.HTTPError as e:
+        if e.response is not None and e.response.status_code == 404:
+            print(f"User '{username}' not found on GitHub.")
+        else:
+            print(f"HTTP error occurred: {e}")
+    except requests.exceptions.RequestException as e:
+        print(f"Network error occurred: {e}")
+
+
 
 def main():
 
     manager = UserManager()
     task_manager = TaskManager()
+    github_service = GitHub()
         
     while True:
         print("\n================================")
@@ -122,7 +144,7 @@ def main():
                 choice = input("Enter your choice: ")
 
                 if choice == "1":
-                    pass
+                    git_data(github_service)
 
                 elif choice == "2":
                     pass
